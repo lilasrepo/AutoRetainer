@@ -1,4 +1,4 @@
-﻿using AutoRetainer.Internal;
+using AutoRetainer.Internal;
 using AutoRetainer.Modules.EzIPCManagers;
 using AutoRetainer.Modules.Voyage;
 using AutoRetainer.Modules.Voyage.Tasks;
@@ -180,10 +180,7 @@ internal static unsafe class MultiMode
             }
             if(EzThrottler.Throttle("MultiNotify", 15000)) Utils.NotifyIfLifestreamIsNotInstalled("Multi Mode");
             ValidateAutoAfkSettings();
-            // B1(walk-back ECommons): ECommonsMain.MainWindowHandle is unavailable, so upstream's
-            // IsIconic(minimized-window) term is stubbed to false. Upstream's new P.TestRenderDisable
-            // debug toggle IS present in this tree (AutoRetainer.cs:72) and is merged in.
-            var shouldDisableRender = (C.MultiDisableRender && (!C.MultiDisableRenderNightModeOnly || C.NightMode) && (!C.MultiDisableRenderOnlyInactive || false /* api13: ECommonsMain.MainWindowHandle unavailable */ || CSFramework.Instance()->WindowInactive)) || P.TestRenderDisable;
+            var shouldDisableRender = (C.MultiDisableRender && (!C.MultiDisableRenderNightModeOnly || C.NightMode) && (!C.MultiDisableRenderOnlyInactive || TerraFX.Interop.Windows.Windows.IsIconic((TerraFX.Interop.Windows.HWND)(*ECommonsMain.MainWindowHandle)) || CSFramework.Instance()->WindowInactive)) || P.TestRenderDisable;
             if(shouldDisableRender)
             {
                 RenderDisableManager.PlaceRequest();

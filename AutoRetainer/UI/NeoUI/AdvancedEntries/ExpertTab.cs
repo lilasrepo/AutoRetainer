@@ -1,4 +1,4 @@
-﻿using ECommons.Configuration;
+using ECommons.Configuration;
 using ECommons.Reflection;
 
 namespace AutoRetainer.UI.NeoUI.AdvancedEntries;
@@ -43,15 +43,14 @@ public class ExpertTab : NeoUIEntry
         {
             if(ImGui.Checkbox(x, ref C.MarketCooldownOverlay))
             {
-                // TODO(api12): B1 MarketCooldownOverlay hook disabled (ECommons-HEAD/game-7.5 packet hook).
-                //if(C.MarketCooldownOverlay)
-                //{
-                //    P.Memory.OnReceiveMarketPricePacketHook?.Enable();
-                //}
-                //else
-                //{
-                //    P.Memory.OnReceiveMarketPricePacketHook?.Disable();
-                //}
+                if(C.MarketCooldownOverlay)
+                {
+                    P.Memory.OnReceiveMarketPricePacketHook?.Enable();
+                }
+                else
+                {
+                    P.Memory.OnReceiveMarketPricePacketHook?.Disable();
+                }
             }
         })
 

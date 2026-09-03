@@ -1,4 +1,4 @@
-﻿using AutoRetainer.Internal.InventoryManagement;
+using AutoRetainer.Internal.InventoryManagement;
 using Dalamud.Hooking;
 using Dalamud.Utility.Signatures;
 using ECommons.ExcelServices;
@@ -23,9 +23,8 @@ internal unsafe class Memory : IDisposable
     [Signature("48 89 5C 24 ?? 57 48 83 EC 20 8B D9 8B F9")]
     private GetIsGatheringItemGatheredDelegate GetIsGatheringItemGathered;
 
-    // TODO(api12): MarketCooldownOverlay packet hook B1-stubbed — [EzHookFromCS] is ECommons-HEAD-only and PacketDispatcher.Delegates.HandleMarketBoardItemRequestStartPacket is game-7.5 CS.
-    //[EzHookFromCS(false)]
-    //internal EzHook<PacketDispatcher.Delegates.HandleMarketBoardItemRequestStartPacket> OnReceiveMarketPricePacketHook;
+    [EzHookFromCS(false)]
+    internal EzHook<PacketDispatcher.Delegates.HandleMarketBoardItemRequestStartPacket> OnReceiveMarketPricePacketHook;
 
     internal delegate byte OutdoorTerritory_IsEstateResidentDelegate(nint a1, byte a2);
     [Signature("8B 05 ?? ?? ?? ?? 44 0F B6 D2 44 8B 81")]
@@ -46,7 +45,7 @@ internal unsafe class Memory : IDisposable
     {
         Svc.Hook.InitializeFromAttributes(this);
         EzSignatureHelper.Initialize(this);
-        //if(C.MarketCooldownOverlay) OnReceiveMarketPricePacketHook?.Enable(); // TODO(api12): B1 MarketCooldownOverlay
+        if(C.MarketCooldownOverlay) OnReceiveMarketPricePacketHook?.Enable();
         ReceiveRetainerVentureListUpdateHook?.Enable();
         // C-fix(7.3): advanced 2026-07-28 from the old game-7.1 tail to PunishXIV f71d815 (7.3).
         // As of this refresh upstream carries the IDENTICAL string, so the sig no longer diverges;
@@ -79,12 +78,11 @@ internal unsafe class Memory : IDisposable
         return ret;
     }
 
-    // TODO(api12): B1 MarketCooldownOverlay detour disabled with its hook.
-    //private void OnReceiveMarketPricePacketDetour(uint a1, nint data)
-    //{
-    //    OnReceiveMarketPricePacketHook.Original(a1, data);
-    //    P.MarketCooldownOverlay.UnlockAt = Environment.TickCount64 + 2000;
-    //}
+    private void OnReceiveMarketPricePacketDetour(uint a1, nint data)
+    {
+        OnReceiveMarketPricePacketHook.Original(a1, data);
+        P.MarketCooldownOverlay.UnlockAt = Environment.TickCount64 + 2000;
+    }
 
     public void Dispose()
     {
