@@ -1,4 +1,4 @@
-using ECommons.EzIpcManager;
+﻿using ECommons.EzIpcManager;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using System;
 using static ECommons.IPC.Subscribers.WrathCombo.WrathComboIPC.Delegates;
@@ -65,6 +65,5 @@ public sealed class WrathComboIPC : IPCBase
     [EzIPC("CanWeave")] public CanWeave CanWeave { get; private set; }
     [EzIPC("CanDelayedWeave")] public CanDelayedWeave CanDelayedWeave { get; private set; }
     [EzIPC("ActionReady")] public ActionReady ActionReady { get; private set; }
-    // gap-fill 2026-08-30: upstream AutoRetainer BailoutManager reads the auto-rotation state.
-    [EzIPC("GetAutoRotationState")] public Func<bool> GetAutoRotationState { get; private set; }
+    [EzIPC("GetAutoRotationState")] public Func<bool> GetAutoRotationState { get; private set;  }
 }

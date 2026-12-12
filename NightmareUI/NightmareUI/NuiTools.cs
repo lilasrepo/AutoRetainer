@@ -52,7 +52,7 @@ public static class NuiTools
                 bool ret;
                 if(b.Icon != default)
                 {
-                    // API12 walk-back ECommons IconButtonWithText has no size/scaling param
+                    // porting-note(api13): ECommons 3.2.1.15 accepts size/scaling; kept plain because no ButtonTabs caller passes an icon
                     ret = ImGuiEx.IconButtonWithText(b.Icon, b.Name);
                 }
                 else

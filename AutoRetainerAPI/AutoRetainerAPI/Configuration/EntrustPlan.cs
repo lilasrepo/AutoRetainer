@@ -15,4 +15,7 @@ public class EntrustPlan
     public bool AllowEntrustFromArmory = false;
     public bool ManualPlan = false;
     public bool ExcludeProtected = false;
+    // porting-note(api13): gap-fill -- AutoRetainer HEAD uses these but its AutoRetainerAPI gitlink (7935af4) lacks them.
+    public bool Forced = false;
+    public List<uint> ExcludeItems = [];
 }

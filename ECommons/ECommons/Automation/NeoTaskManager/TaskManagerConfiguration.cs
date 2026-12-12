@@ -17,7 +17,7 @@ public class TaskManagerConfiguration
     /// <param name="showDebug">Default: false</param>
     /// <param name="showError">Default: true</param>
     /// <param name="executeDefaultConfigurationEvents">Default: true</param>
-    public TaskManagerConfiguration(int? timeLimitMS = null, bool? abortOnTimeout = null, bool? abortOnError = null, bool? timeoutSilently = null, bool? showDebug = null, bool? showError = null, bool? executeDefaultConfigurationEvents = null)
+    public TaskManagerConfiguration(int? timeLimitMS = null, bool? abortOnTimeout = null, bool? abortOnError = null, bool? timeoutSilently = null, bool? showDebug = null, bool? showError = null, bool? executeDefaultConfigurationEvents = null, Guid? discardGuid = null)
     {
         TimeLimitMS = timeLimitMS;
         AbortOnTimeout = abortOnTimeout;
@@ -26,7 +26,14 @@ public class TaskManagerConfiguration
         ShowDebug = showDebug;
         ShowError = showError;
         ExecuteDefaultConfigurationEvents = executeDefaultConfigurationEvents;
+        DiscardGuid = discardGuid;
     }
+
+    // porting-note(api13): gap-fill from upstream ECommons (DiscardGuid).
+    /// <summary>
+    /// If set, instead of discarding entire task stack on timeout or returning null only tasks with this guid will be discarded
+    /// </summary>
+    public Guid? DiscardGuid { get; set; } = null;
 
     /// <summary>
     /// After this amount of time task will fail. Default is 30000 (30s).
@@ -177,6 +184,7 @@ public class TaskManagerConfiguration
             ShowDebug = dominantConfiguration?.ShowDebug ?? ShowDebug,
             ShowError = dominantConfiguration?.ShowError ?? ShowError,
             TimeoutSilently = dominantConfiguration?.TimeoutSilently ?? TimeoutSilently,
+            DiscardGuid = dominantConfiguration?.DiscardGuid ?? DiscardGuid,
             ExecuteDefaultConfigurationEvents = dominantConfiguration?.ExecuteDefaultConfigurationEvents ?? ExecuteDefaultConfigurationEvents,
         };
         if(copyEvents)

@@ -1,4 +1,4 @@
-using ECommons.DalamudServices;
+﻿using ECommons.DalamudServices;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -9,13 +9,6 @@ namespace AutoRetainerAPI.Configuration;
 [Obfuscation(Exclude = true, ApplyToMembers = true)]
 public class OfflineCharacterData
 {
-    // gap-fill 2026-08-30: upstream AutoRetainer uses these two per-character GC-delivery buff
-    // opt-outs, but the published AutoRetainerAPI does not declare them yet (the same gitlink lag
-    // that hid EnableCabinetAutoDelivery/StoredCabinetItems). Default false = buffs allowed, which
-    // is the pre-feature behaviour.
-    public bool NoFcBuffUse = false;
-    public bool NoItemBuffUse = false;
-
     public readonly ulong CreationFrame = Svc.PluginInterface.UiBuilder.FrameCount;
     public bool ShouldSerializeCreationFrame => false;
     public ulong CID = 0;
@@ -61,13 +54,13 @@ public class OfflineCharacterData
     public bool NoGilTrack = false;
     public Guid ExchangePlan = Guid.Empty;
     public Guid InventoryCleanupPlan = Guid.Empty;
-
     public Dictionary<long, uint> SentVenturesByDay = [];
     public Dictionary<long, uint> SentVoyagesByDay = [];
-
     public bool AutoFuelPurchase = false;
-    // porting-note: gap-fill for upstream's Cabinet auto-delivery feature (persists items stored into the Armoire).
     public List<uint> StoredCabinetItems = [];
+    public bool NoFcBuffUse = false;
+    public bool NoItemBuffUse = false;
+    public bool DisallowedFromBuffPurchase = false;
 
     public string Identity => $"{CID}";
     public bool ShouldSerializeIdentity() => false;

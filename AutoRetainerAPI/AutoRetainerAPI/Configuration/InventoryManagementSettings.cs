@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,10 +7,6 @@ using System.Threading.Tasks;
 namespace AutoRetainerAPI.Configuration;
 public sealed unsafe class InventoryManagementSettings
 {
-    // gap-fill 2026-08-30: same gitlink lag as OfflineCharacterData above. Default false keeps
-    // the glamour-dresser auto-delivery off, matching every other newly-introduced TC feature.
-    public bool EnableMirageAutoDelivery = false;
-
     public Guid GUID = Guid.NewGuid();
     public string ID => GUID.ToString();
     public bool ShouldSerializeID() => false;
@@ -22,10 +18,10 @@ public sealed unsafe class InventoryManagementSettings
     public bool IMEnableContextMenu = false;
     public bool IMSkipVendorIfRetainer = false;
     public List<uint> IMAutoVendorHard = [];
-    public List<uint> IMAutoVendorHardIgnoreStack = [];
+    public HashSet<uint> IMAutoVendorHardIgnoreStack = [];
     public List<uint> IMAutoVendorSoft = [];
     public List<uint> IMDiscardList = [];
-    public List<uint> IMDiscardIgnoreStack = [];
+    public HashSet<uint> IMDiscardIgnoreStack = [];
     public List<uint> IMDesynth = [];
     public List<uint> IMProtectList = [];
     public int IMAutoVendorHardStackLimit = 20;
@@ -35,6 +31,10 @@ public sealed unsafe class InventoryManagementSettings
     public bool IMEnableItemDesynthesisFromArmory = false;
     public bool IMEnableNpcSell = false;
     public bool AllowSellFromArmory = false;
+    public bool EnableCabinetAutoDelivery = false;
+    // porting-note(api13): gap-fill -- AutoRetainer HEAD uses this but its AutoRetainerAPI gitlink (7935af4) lacks it.
+    public bool CabinetOnlyNonGear = false;
+    public bool EnableMirageAutoDelivery = false;
 
     public bool AdditionModeProtectList = true;
     public bool AdditionModeSoftSellList = false;
@@ -43,7 +43,4 @@ public sealed unsafe class InventoryManagementSettings
     public bool AdditionModeDesynthList = false;
 
     public int MaxCoffersAtOnce = 10000;
-    // porting-note: gap-fill for upstream's Cabinet auto-delivery feature (Services/CabinetManager.cs).
-    // The pinned AutoRetainerAPI submodule (b4f60ff) predates this field; upstream never bumped the gitlink.
-    public bool EnableCabinetAutoDelivery = false;
 }

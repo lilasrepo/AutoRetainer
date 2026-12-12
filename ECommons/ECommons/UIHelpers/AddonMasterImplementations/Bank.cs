@@ -18,6 +18,8 @@ public partial class AddonMaster
 
         public void Proceed() => ClickButtonIfEnabled(ProceedButton);
         public void Cancel() => ClickButtonIfEnabled(CancelButton);
+        // porting-note(api13): gap-fill from upstream ECommons c423e3a.
+        public AtkComponentNumericInput* InputNumeric => Addon->GetComponentNodeById(32)->GetAsAtkComponentNumericInput();
 
     }
 }

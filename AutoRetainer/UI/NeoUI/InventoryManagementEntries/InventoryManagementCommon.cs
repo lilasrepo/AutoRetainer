@@ -47,6 +47,16 @@ public unsafe class InventoryManagementCommon
             }
         }
         ImGuiEx.Tooltip("Hold CTRL and click");
+        ImGui.SameLine();
+        if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Trash, "Clear list", ImGuiEx.Ctrl))
+        {
+            for(var i = itemList.Count - 1; i >= 0; i--)
+            {
+                var x = itemList[i];
+                removeAction(x);
+            }
+        }
+        ImGuiEx.Tooltip("Hold CTRL and click");
         ImGuiEx.TreeNodeCollapsingHeader("Mass addition/removal", () =>
         {
             ImGui.SetNextItemWidth(200f);
@@ -254,7 +264,8 @@ public unsafe class InventoryManagementCommon
             {
                 foreach(var x in EzConfig.LoadConfiguration<ARDiscardMiniConfig>(System.IO.Path.Combine(Svc.PluginInterface.ConfigDirectory.Parent.FullName, "ARDiscard.json")).DiscardingItems)
                 {
-                    if(!target.Contains(x) && !InventoryCleanupCommon.SelectedPlan.IMProtectList.Contains(x))
+                    if(!target.Contains(x) && !InventoryCleanupCommon.SelectedPlan.IMProtectList.Contains(x)
+                    && !Utils.ItemsBannedFromDiscarding.Contains(x))
                     {
                         target.Add(x);
                     }

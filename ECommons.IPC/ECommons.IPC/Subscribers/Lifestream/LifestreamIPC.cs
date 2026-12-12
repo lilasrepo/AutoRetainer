@@ -2,12 +2,12 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using static ECommons.IPC.Subscribers.LifestreamIPC.LifestreamIPC.Delegates;
+using static ECommons.IPC.Subscribers.Lifestream.LifestreamIPC.Delegates;
 using AddressBookEntryTuple = (string Name, int World, int City, int Ward, int PropertyType, int Plot, int Apartment, bool ApartmentSubdivision, bool AliasEnabled, string Alias);
 
-namespace ECommons.IPC.Subscribers.LifestreamIPC;
+namespace ECommons.IPC.Subscribers.Lifestream;
 
-public sealed class LifestreamIPC : IPCBase
+public sealed partial class LifestreamIPC : IPCBase
 {
     public LifestreamIPC()
     {
@@ -26,6 +26,14 @@ public sealed class LifestreamIPC : IPCBase
         public delegate void MoveToWorkshop();
         public delegate void TPAndChangeWorld(string world, bool isDcTransfer, string secondaryTeleport, bool noSecondaryTeleport, WorldChangeAetheryte? worldChangeGateway, bool? doNotifyAfterTravel, bool? returnToGatewayAfterTravel);
         public delegate void MoveEx(List<Vector3> path, bool? ignoreDeltaY, float? destTolerance, float? tolerance);
+        public delegate void EnqueueCustomAliasFromString(string aliasString, bool force, int? inclusiveStart, int? inclusiveEnd);
+    }
+
+    [EzIPC("EnqueueCustomAliasFromString")]
+    private EnqueueCustomAliasFromString EnqueueCustomAliasFromStringInternal { get; set; }
+    public void EnqueueCustomAliasFromString(string aliasString, bool force = false, int? inclusiveStart = null, int? inclusiveEnd = null)
+    {
+        EnqueueCustomAliasFromStringInternal(aliasString, force, inclusiveStart, inclusiveEnd);
     }
 
     [EzIPC]
@@ -44,7 +52,7 @@ public sealed class LifestreamIPC : IPCBase
     public Func<int> GetCurrentInstance { get; private set; }
 
     [EzIPC("Teleport")]
-    public Func<uint, byte, bool> Teleport { get; private set; } // api12: custom delegate -> Func (walk-back EzIPC handles only Func/Action)
+    public Teleport Teleport { get; private set; }
 
     [EzIPC("TeleportToHome")]
     public Func<bool> TeleportToHome { get; private set; }
@@ -57,14 +65,6 @@ public sealed class LifestreamIPC : IPCBase
 
     [EzIPC("IsBusy")]
     public Func<bool> IsBusy { get; private set; }
-
-    // B-dep gap-fill 2026-07-29: AutoRetainer be284e0d calls Lifestream.Abort(), but the
-    // ECommons.IPC revision its own gitlink records (96c6a1d) does not declare it -- upstream
-    // advanced the dependency without moving the submodule pointer. Our Lifestream DOES provide
-    // the endpoint ([EzIPC] public void Abort() in Lifestream/IPC/IPCProvider.cs:71), so this is
-    // a one-declaration fill, not a feature drop.
-    [EzIPC("Abort")]
-    public Action Abort { get; private set; }
 
     /// <summary>
     /// city aetheryte id
@@ -82,7 +82,7 @@ public sealed class LifestreamIPC : IPCBase
     /// type(home=1, fc=2, apartment=3), mode(enter house=2)
     /// </summary>
     [EzIPC("EnqueuePropertyShortcut")]
-    public Action<PropertyType, HouseEnterMode?> EnqueuePropertyShortcut { get; private set; } // api12: custom delegate -> Action
+    public EnqueuePropertyShortcut EnqueuePropertyShortcut { get; private set; }
 
     [EzIPC("GetCurrentPlotInfo")]
     public Func<(int Kind, int Ward, int Plot)?> GetCurrentPlotInfo { get; private set; }
@@ -109,7 +109,7 @@ public sealed class LifestreamIPC : IPCBase
     public Action<List<Vector3>> Move { get; private set; }
 
     [EzIPC("MoveEx")]
-    public Action<List<Vector3>, bool?, float?, float?> MoveEx { get; private set; } // api12: custom delegate -> Action
+    public MoveEx MoveEx { get; private set; }
 
     [EzIPC("CanVisitSameDC")]
     public Func<string, bool> CanVisitSameDC { get; private set; }
@@ -140,7 +140,7 @@ public sealed class LifestreamIPC : IPCBase
     public Func<bool> CanMoveToWorkshop { get; private set; }
 
     [EzIPC("MoveToWorkshop")]
-    public Action MoveToWorkshop { get; private set; } // api12: custom delegate -> Action
+    public MoveToWorkshop MoveToWorkshop { get; private set; }
 
     [EzIPC("ExecuteCommand")]
     public Action<string> ExecuteCommand { get; private set; }
@@ -167,9 +167,18 @@ public sealed class LifestreamIPC : IPCBase
         return false;
     }
 
-    [EzIPC]
+    [EzIPC("ChangeCharacter")]
     public Func<string, string, ErrorCode> ChangeCharacter { get; private set; }
 
-    [EzIPC]
+    [EzIPC("ChangeCharacterAndTravel")]
+    public Func<string, string, string, ErrorCode> ChangeCharacterAndTravel { get; private set; }
+
+    [EzIPC("Logout")]
     public Func<ErrorCode> Logout { get; private set; }
+
+    [EzIPC("Abort")]
+    public Action Abort { get; private set; }
+
+    [EzIPC("FindCustomAliasByCommand")]
+    public Func<string, CustomAlias> FindCustomAliasByCommand;
 }

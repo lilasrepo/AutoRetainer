@@ -1,5 +1,6 @@
-using ECommons.EzIpcManager;
+﻿using ECommons.EzIpcManager;
 using System;
+using System.Collections.Generic;
 using static ECommons.IPC.Subscribers.AutoRetainer.AutoRetainerIPC.Delegates;
 
 namespace ECommons.IPC.Subscribers.AutoRetainer;
@@ -26,8 +27,6 @@ public sealed class AutoRetainerIPC : IPCBase
     [EzIPC("PluginState.AbortAllTasks")] public Action AbortAllTasks { get; private set; }
     [EzIPC("PluginState.DisableAllFunctions")] public Action DisableAllFunctions { get; private set; }
     [EzIPC("PluginState.EnableMultiMode")] public Action EnableMultiMode { get; private set; }
-    // gap-fill 2026-08-30 (same as AutoDuty): vendored ECommons.IPC predates this channel.
-    [EzIPC("PluginState.EnableSingleMultiMode")] public Action<MultiModeType?> EnableSingleMultiMode { get; private set; }
     [EzIPC("PluginState.IsBusy")] public Func<bool> IsBusy { get; private set; }
     [EzIPC("PluginState.GetInventoryFreeSlotCount")] public Func<int> GetInventoryFreeSlotCount { get; private set; }
     [EzIPC("PluginState.EnqueueHET")] public Action<bool, bool> EnqueueHET { get; private set; }
@@ -37,4 +36,8 @@ public sealed class AutoRetainerIPC : IPCBase
     [EzIPC("PluginState.AreAnyRetainersAvailableForCurrentChara")] public Func<bool> AreAnyRetainersAvailableForCurrentChara { get; private set; }
     [EzIPC("PluginState.AreAnyEnabledVesselsNotDeployed")] public AreAnyEnabledVesselsNotDeployed AreAnyEnabledVesselsNotDeployed { get; private set; }
     [EzIPC("PluginState.AreAnyEnabledVesselsReady")] public AreAnyEnabledVesselsReady AreAnyEnabledVesselsReady { get; private set; }
+    /// <summary>
+    /// When argument is set to null, user's choice from AR is used
+    /// </summary>
+    [EzIPC("PluginState.EnableSingleMultiMode")] public Action<MultiModeType?> EnableSingleMultiMode { get; private set; }
 }
