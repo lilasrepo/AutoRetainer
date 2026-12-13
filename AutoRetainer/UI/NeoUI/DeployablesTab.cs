@@ -18,7 +18,7 @@ namespace AutoRetainer.UI.NeoUI;
 
 public class DeployablesTab : NeoUIEntry
 {
-    public override string Path => "Deployables";
+    public override string Path => TcLoc.T("Deployables");
 
     private static int MinLevel = 0;
     private static int MaxLevel = 0;
@@ -30,13 +30,13 @@ public class DeployablesTab : NeoUIEntry
     public DeployablesTab()
     {
         Builder = new NuiBuilder()
-        .Section("General")
-        .Checkbox($"Resend vessels when accessing the Voyage Control Panel", () => ref C.SubsAutoResend2)
-        .Checkbox($"Finalize all vessels before resending them", () => ref C.FinalizeBeforeResend)
-        .Checkbox($"Hide Airships from Deployables UI", () => ref C.HideAirships)
-        .Checkbox("Show characters that don't have any deployables", () => ref C.ShowAllInWorkshop)
+        .Section(TcLoc.T("General"))
+        .Checkbox(TcLoc.T($"Resend vessels when accessing the Voyage Control Panel"), () => ref C.SubsAutoResend2)
+        .Checkbox(TcLoc.T($"Finalize all vessels before resending them"), () => ref C.FinalizeBeforeResend)
+        .Checkbox(TcLoc.T($"Hide Airships from Deployables UI"), () => ref C.HideAirships)
+        .Checkbox(TcLoc.T("Show characters that don't have any deployables"), () => ref C.ShowAllInWorkshop)
 
-        .Section("Plans")
+        .Section(TcLoc.T("Plans"))
         .Widget(SubmarineUnlockPlanUI.DrawButtonText, x =>
         {
             SubmarineUnlockPlanUI.DrawButton();
@@ -46,22 +46,22 @@ public class DeployablesTab : NeoUIEntry
             SubmarinePointPlanUI.DrawButton();
         })
 
-        .Section("Alert Settings")
-        .Checkbox($"Less than possible vessels enabled", () => ref C.AlertNotAllEnabled)
-        .Checkbox($"Enabled vessel isn't deployed", () => ref C.AlertNotDeployed)
-        .Widget("Unoptimal submersible configuration alerts:", (z) =>
+        .Section(TcLoc.T("Alert Settings"))
+        .Checkbox(TcLoc.T($"Less than possible vessels enabled"), () => ref C.AlertNotAllEnabled)
+        .Checkbox(TcLoc.T($"Enabled vessel isn't deployed"), () => ref C.AlertNotDeployed)
+        .Widget(TcLoc.T("Unoptimal submersible configuration alerts:"), (z) =>
         {
             foreach(var x in C.UnoptimalVesselConfigurations)
             {
-                ImGuiEx.Text($"Rank {x.MinRank}-{x.MaxRank}, {(x.ConfigurationsInvert ? "NOT " : "")} {x.Configurations.Print()}");
-                if(ImGuiEx.HoveredAndClicked("Ctrl+click to delete", default, true))
+                ImGuiEx.Text(TcLoc.T($"Rank {x.MinRank}-{x.MaxRank}, {(x.ConfigurationsInvert ? "NOT " : "")} {x.Configurations.Print()}"));
+                if(ImGuiEx.HoveredAndClicked(TcLoc.T("Ctrl+click to delete"), default, true))
                 {
                     var t = x.GUID;
                     new TickScheduler(() => C.UnoptimalVesselConfigurations.RemoveAll(x => x.GUID == t));
                 }
             }
 
-            ImGuiEx.TextV($"Rank:");
+            ImGuiEx.TextV(TcLoc.T($"Rank:"));
             ImGui.SameLine();
             ImGuiEx.SetNextItemWidthScaled(60f);
             ImGui.DragInt("##rank1", ref MinLevel, 0.1f);
@@ -70,14 +70,14 @@ public class DeployablesTab : NeoUIEntry
             ImGui.SameLine();
             ImGuiEx.SetNextItemWidthScaled(60f);
             ImGui.DragInt("##rank2", ref MaxLevel, 0.1f);
-            ImGuiEx.TextV($"Configurations:");
+            ImGuiEx.TextV(TcLoc.T($"Configurations:"));
             ImGui.SameLine();
-            ImGui.Checkbox($"NOT", ref InvertConf);
+            ImGui.Checkbox(TcLoc.L($"NOT"), ref InvertConf);
             ImGui.SameLine();
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - 100f.Scale());
             ImGui.InputText($"##conf", ref Conf, 3000);
             ImGui.SameLine();
-            if(ImGui.Button("Add"))
+            if(ImGui.Button(TcLoc.L("Add")))
             {
                 C.UnoptimalVesselConfigurations.Add(new()
                 {
@@ -88,11 +88,11 @@ public class DeployablesTab : NeoUIEntry
                 });
             }
         })
-        .Section("Mass configuration change")
+        .Section(TcLoc.T("Mass configuration change"))
         .Widget(MassConfigurationChangeWidget)
-        .Section("Registration, component and plan automation")
+        .Section(TcLoc.T("Registration, component and plan automation"))
         .Widget(AutomatedSubPlannerWidget)
-        .Section("Export character and submarine list to CSV")
+        .Section(TcLoc.T("Export character and submarine list to CSV"))
         .Widget(() =>
         {
             ImGuiEx.FilteringCheckbox("Export only characters enabled for multi mode (otherwise - all)", out var exportEnabledCharas);
@@ -174,12 +174,12 @@ public class DeployablesTab : NeoUIEntry
 
     private void MassConfigurationChangeWidget()
     {
-        ImGuiEx.Text($"Select submersibles:");
+        ImGuiEx.Text(TcLoc.T($"Select submersibles:"));
         ImGuiEx.SetNextItemFullWidth();
         if(ImGui.BeginCombo($"##sel", $"Selected {SelectedVessels.Count}", ImGuiComboFlags.HeightLarge))
         {
             ref var search = ref Ref<string>.Get("Search");
-            ImGui.InputTextWithHint("##searchSubs", "Character search", ref search, 100);
+            ImGui.InputTextWithHint("##searchSubs", TcLoc.T("Character search"), ref search, 100);
             foreach(var x in C.OfflineData)
             {
                 if(x.ExcludeWorkshop)
@@ -224,7 +224,7 @@ public class DeployablesTab : NeoUIEntry
             }
         }
         ImGui.Separator();
-        ImGuiEx.TextV("By level:");
+        ImGuiEx.TextV(TcLoc.T("By level:"));
         ImGui.SameLine();
         ImGui.SetNextItemWidth(100f);
         ImGui.DragInt("##minlevel", ref MassMinLevel, 0.1f);
@@ -246,7 +246,7 @@ public class DeployablesTab : NeoUIEntry
             }
         }
         ImGui.Separator();
-        ImGuiEx.Text("Actions:");
+        ImGuiEx.Text(TcLoc.T("Actions:"));
 
         ImGui.Separator();
         ImGui.SetNextItemWidth(150f);
@@ -428,10 +428,10 @@ public class DeployablesTab : NeoUIEntry
 
     private void AutomatedSubPlannerWidget()
     {
-        ImGui.Checkbox("Enable automatic sub registration", ref C.EnableAutomaticSubRegistration);
-        ImGui.Checkbox("Enable automatic components and plan change", ref C.EnableAutomaticComponentsAndPlanChange);
+        ImGui.Checkbox(TcLoc.L("Enable automatic sub registration"), ref C.EnableAutomaticSubRegistration);
+        ImGui.Checkbox(TcLoc.L("Enable automatic components and plan change"), ref C.EnableAutomaticComponentsAndPlanChange);
         ImGui.SameLine();
-        ImGuiEx.TextV("Ranges:");
+        ImGuiEx.TextV(TcLoc.T("Ranges:"));
         if(ImGuiEx.IconButton(FontAwesomeIcon.Copy, "Copy"))
         {
             Copy(EzConfig.DefaultSerializationFactory.Serialize(C.LevelAndPartsData));
@@ -464,7 +464,7 @@ public class DeployablesTab : NeoUIEntry
             if(ImGui.CollapsingHeader($"{entry.GetPlanBuild()}: {entry.MinLevel} - {entry.MaxLevel} ###{entry.GUID}"))
             {
                 ImGui.Separator();
-                ImGui.Text("Level range:");
+                ImGui.Text(TcLoc.T("Level range:"));
                 ImGui.SameLine();
                 ImGuiEx.SetNextItemWidthScaled(60f);
                 ImGui.PushID("##minlvl");
@@ -478,31 +478,31 @@ public class DeployablesTab : NeoUIEntry
                 ImGui.DragInt($"##maxlvl{entry.GUID}", ref entry.MaxLevel, 0.1f);
                 ImGui.PopID();
 
-                ImGui.Text("Hull:");
+                ImGui.Text(TcLoc.T("Hull:"));
                 ImGui.SameLine(60f);
                 ImGui.SetNextItemWidth(100f);
                 ImGuiEx.EnumCombo($"##hull{entry.GUID}", ref entry.Part1);
 
-                ImGui.Text("Stern:");
+                ImGui.Text(TcLoc.T("Stern:"));
                 ImGui.SameLine(60f);
                 ImGui.SetNextItemWidth(100f);
                 ImGuiEx.EnumCombo($"##stern{entry.GUID}", ref entry.Part2);
 
-                ImGui.Text("Bow:");
+                ImGui.Text(TcLoc.T("Bow:"));
                 ImGui.SameLine(60f);
                 ImGui.SetNextItemWidth(100f);
                 ImGuiEx.EnumCombo($"##bow{entry.GUID}", ref entry.Part3);
 
-                ImGui.Text("Bridge:");
+                ImGui.Text(TcLoc.T("Bridge:"));
                 ImGui.SameLine(60f);
                 ImGui.SetNextItemWidth(100f);
                 ImGuiEx.EnumCombo($"##bridge{entry.GUID}", ref entry.Part4);
 
-                ImGui.Text("Behavior:");
+                ImGui.Text(TcLoc.T("Behavior:"));
                 ImGui.SameLine(60f);
                 ImGui.SetNextItemWidth(150f);
                 ImGuiEx.EnumCombo($"##behavior{entry.GUID}", ref entry.VesselBehavior);
-                ImGui.Text("Plan:");
+                ImGui.Text(TcLoc.T("Plan:"));
                 ImGui.SameLine(60f);
                 if(entry.VesselBehavior == VesselBehavior.Unlock)
                 {
@@ -523,7 +523,7 @@ public class DeployablesTab : NeoUIEntry
                         ImGui.EndCombo();
                     }
 
-                    ImGui.Text("Mode:");
+                    ImGui.Text(TcLoc.T("Mode:"));
                     ImGui.SameLine(60f);
                     ImGui.SetNextItemWidth(150f);
                     ImGuiEx.EnumCombo($"##unlockmode{entry.GUID}", ref entry.UnlockMode);
@@ -548,14 +548,14 @@ public class DeployablesTab : NeoUIEntry
                 }
 
                 ImGui.Separator();
-                ImGui.Checkbox($"Different setup for first Submersible###firstSubDifferent{entry.GUID}", ref entry.FirstSubDifferent);
+                ImGui.Checkbox(TcLoc.L($"Different setup for first Submersible###firstSubDifferent{entry.GUID}"), ref entry.FirstSubDifferent);
                 if(entry.FirstSubDifferent)
                 {
-                    ImGui.Text("First Sub Behavior:");
+                    ImGui.Text(TcLoc.T("First Sub Behavior:"));
                     ImGui.SameLine(150f);
                     ImGui.SetNextItemWidth(150f);
                     ImGuiEx.EnumCombo($"##firstSubBehavior{entry.GUID}", ref entry.FirstSubVesselBehavior);
-                    ImGui.Text("First Sub Plan:");
+                    ImGui.Text(TcLoc.T("First Sub Plan:"));
                     ImGui.SameLine(150f);
                     if(entry.FirstSubVesselBehavior == VesselBehavior.Unlock)
                     {
@@ -576,7 +576,7 @@ public class DeployablesTab : NeoUIEntry
                             ImGui.EndCombo();
                         }
 
-                        ImGui.Text("First Sub Mode:");
+                        ImGui.Text(TcLoc.T("First Sub Mode:"));
                         ImGui.SameLine(150f);
                         ImGui.SetNextItemWidth(150f);
                         ImGuiEx.EnumCombo($"##firstSubUnlockmode{entry.GUID}", ref entry.FirstSubUnlockMode);
@@ -602,7 +602,7 @@ public class DeployablesTab : NeoUIEntry
                 }
 
                 ImGui.NewLine();
-                if(ImGui.Button($"Delete##{entry.GUID}"))
+                if(ImGui.Button(TcLoc.L($"Delete##{entry.GUID}")))
                 {
                     C.LevelAndPartsData.RemoveAt(index);
                 }
@@ -610,7 +610,7 @@ public class DeployablesTab : NeoUIEntry
         }
 
         ImGui.Separator();
-        if(ImGui.Button("Add"))
+        if(ImGui.Button(TcLoc.L("Add")))
         {
             C.LevelAndPartsData.Insert(0, new());
         }

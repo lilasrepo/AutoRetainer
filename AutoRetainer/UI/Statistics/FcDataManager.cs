@@ -8,20 +8,20 @@ public sealed class FcDataManager
 
     public void Draw()
     {
-        ImGui.Checkbox($"Update every 30 hours", ref C.UpdateStaleFCData);
+        ImGui.Checkbox(TcLoc.L($"Update every 30 hours"), ref C.UpdateStaleFCData);
         ImGui.SameLine();
         if(ImGuiEx.Button("Update", Player.Interactable))
         {
             S.FCPointsUpdater.ScheduleUpdateIfNeeded(true);
         }
         ImGui.SameLine();
-        ImGui.Checkbox($"Show only wallet FC", ref C.DisplayOnlyWalletFC);
+        ImGui.Checkbox(TcLoc.L($"Show only wallet FC"), ref C.DisplayOnlyWalletFC);
         if(ImGui.BeginTable("FCData", 5, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg))
         {
-            ImGui.TableSetupColumn($"Name", ImGuiTableColumnFlags.WidthStretch);
-            ImGui.TableSetupColumn($"Characters");
-            ImGui.TableSetupColumn($"Gil");
-            ImGui.TableSetupColumn($"FC points");
+            ImGui.TableSetupColumn(TcLoc.L($"Name"), ImGuiTableColumnFlags.WidthStretch);
+            ImGui.TableSetupColumn(TcLoc.L($"Characters"));
+            ImGui.TableSetupColumn(TcLoc.L($"Gil"));
+            ImGui.TableSetupColumn(TcLoc.L($"FC points"));
             ImGui.TableSetupColumn($"##control");
             ImGui.TableHeadersRow();
 
@@ -35,19 +35,19 @@ public sealed class FcDataManager
                 if(!x.Value.GilCountsTowardsChara && C.DisplayOnlyWalletFC) continue;
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV(C.NoNames ? $"Free company {++i}" : x.Value.Name);
+                ImGuiEx.TextV(C.NoNames ? TcLoc.T($"Free company {++i}") : x.Value.Name);
 
                 ImGui.TableNextColumn();
                 foreach(var c in C.OfflineData.Where(z => z.FCID == x.Key))
                 {
                     ImGuiEx.Text(x.Value.HolderChara == c.CID && x.Value.GilCountsTowardsChara ? EColor.GreenBright : null, Censor.Character(c.Name, c.World));
-                    if(ImGuiEx.HoveredAndClicked("Left click - Relog to this character"))
+                    if(ImGuiEx.HoveredAndClicked(TcLoc.T("Left click - Relog to this character")))
                     {
                         Svc.Commands.ProcessCommand($"/ays relog {c.Name}@{c.World}");
                     }
                     if(x.Value.GilCountsTowardsChara)
                     {
-                        if(ImGuiEx.HoveredAndClicked("Right click - set as gil holder", ImGuiMouseButton.Right))
+                        if(ImGuiEx.HoveredAndClicked(TcLoc.T("Right click - set as gil holder"), ImGuiMouseButton.Right))
                         {
                             x.Value.HolderChara = c.CID;
                         }
@@ -59,7 +59,7 @@ public sealed class FcDataManager
                 {
                     ImGuiEx.Text($"{x.Value.Gil:N0}");
                     totalGil += x.Value.Gil;
-                    ImGuiEx.Tooltip($"Last updated {UpdatedWhen(x.Value.LastGilUpdate)}. Ctrl + click to reset");
+                    ImGuiEx.Tooltip(TcLoc.T($"Last updated {UpdatedWhen(x.Value.LastGilUpdate)}. Ctrl + click to reset"));
                     if(ImGuiEx.HoveredAndClicked() && ImGuiEx.Ctrl)
                     {
                         x.Value.LastGilUpdate = -1;
@@ -68,7 +68,7 @@ public sealed class FcDataManager
                 }
                 else
                 {
-                    ImGuiEx.Text($"Unknown");
+                    ImGuiEx.Text(TcLoc.T($"Unknown"));
                 }
 
                 ImGui.TableNextColumn();
@@ -76,11 +76,11 @@ public sealed class FcDataManager
                 {
                     ImGuiEx.Text($"{x.Value.FCPoints:N0}");
                     totalPoint += x.Value.FCPoints;
-                    ImGuiEx.Tooltip($"Last updated {UpdatedWhen(x.Value.FCPointsLastUpdate)}");
+                    ImGuiEx.Tooltip(TcLoc.T($"Last updated {UpdatedWhen(x.Value.FCPointsLastUpdate)}"));
                 }
                 else
                 {
-                    ImGuiEx.Text($"Unknown");
+                    ImGuiEx.Text(TcLoc.T($"Unknown"));
                 }
 
                 ImGui.TableNextColumn();
@@ -88,21 +88,21 @@ public sealed class FcDataManager
                 ImGuiEx.ButtonCheckbox($"\uf555##FC{x.Key}", ref x.Value.GilCountsTowardsChara, EColor.Green);
                 ImGui.PopFont();
                 ImGuiEx.DragDropRepopulate("GCTC", x.Value.GilCountsTowardsChara, ref x.Value.GilCountsTowardsChara);
-                ImGuiEx.Tooltip("Mark this free company as Wallet FC. Gil Display tab will include money of this FC.");
+                ImGuiEx.Tooltip(TcLoc.T("Mark this free company as Wallet FC. Gil Display tab will include money of this FC."));
                 ImGui.SameLine();
                 if(ImGuiEx.IconButton(FontAwesomeIcon.Trash, $"{x.Key}Dele", enabled: ImGuiEx.Ctrl))
                 {
                     new TickScheduler(() => C.FCData.Remove(x));
                 }
 
-                ImGuiEx.Tooltip($"Hold CTRL and click to delete this FC. Note that if you will relog to that FC, it will appear again.");
+                ImGuiEx.Tooltip(TcLoc.T($"Hold CTRL and click to delete this FC. Note that if you will relog to that FC, it will appear again."));
             }
 
             ImGui.TableNextRow();
             ImGui.TableSetBgColor(ImGuiTableBgTarget.RowBg0, EColor.GreenDark.ToUint());
             ImGui.TableSetBgColor(ImGuiTableBgTarget.RowBg1, EColor.GreenDark.ToUint());
             ImGui.TableNextColumn();
-            ImGuiEx.Text($"TOTAL");
+            ImGuiEx.Text(TcLoc.T($"TOTAL"));
             ImGui.TableNextColumn();
             ImGui.TableNextColumn();
             ImGuiEx.Text($"{totalGil:N0}");

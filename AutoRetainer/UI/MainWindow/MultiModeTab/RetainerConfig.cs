@@ -6,17 +6,17 @@ public static unsafe class RetainerConfig
 {
     public static void Draw(OfflineRetainerData ret, OfflineCharacterData data, AdditionalRetainerData adata)
     {
-        ImGui.CollapsingHeader($"{Censor.Retainer(ret.Name)} - {Censor.Character(data.Name)} Configuration  ##conf", ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.Bullet | ImGuiTreeNodeFlags.OpenOnArrow);
-        ImGuiEx.Text($"Additional Post-venture Tasks:");
+        ImGui.CollapsingHeader(TcLoc.L($"{Censor.Retainer(ret.Name)} - {Censor.Character(data.Name)} Configuration  ##conf"), ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.Bullet | ImGuiTreeNodeFlags.OpenOnArrow);
+        ImGuiEx.Text(TcLoc.T($"Additional Post-venture Tasks:"));
         //ImGui.Checkbox($"Entrust Duplicates", ref adata.EntrustDuplicates);
         var selectedPlan = C.EntrustPlans.FirstOrDefault(x => x.Guid == adata.EntrustPlan);
-        ImGuiEx.TextV($"Entrust Items:");
-        if(!C.EnableEntrustManager) ImGuiEx.HelpMarker("Globally disabled in settings", EColor.RedBright, FontAwesomeIcon.ExclamationTriangle.ToIconString());
+        ImGuiEx.TextV(TcLoc.T($"Entrust Items:"));
+        if(!C.EnableEntrustManager) ImGuiEx.HelpMarker(TcLoc.T("Globally disabled in settings"), EColor.RedBright, FontAwesomeIcon.ExclamationTriangle.ToIconString());
         ImGui.SameLine();
         ImGui.SetNextItemWidth(150f);
         if(ImGui.BeginCombo($"##select", selectedPlan?.Name ?? "Disabled", ImGuiComboFlags.HeightLarge))
         {
-            if(ImGui.Selectable("Disabled")) adata.EntrustPlan = Guid.Empty;
+            if(ImGui.Selectable(TcLoc.L("Disabled"))) adata.EntrustPlan = Guid.Empty;
             for(var i = 0; i < C.EntrustPlans.Count; i++)
             {
                 var plan = C.EntrustPlans[i];
@@ -35,7 +35,7 @@ public static unsafe class RetainerConfig
         }
         if(ImGui.BeginPopup("CopyEntrustPlanTo"))
         {
-            if(ImGui.Selectable("To all other retainers of this character"))
+            if(ImGui.Selectable(TcLoc.L("To all other retainers of this character")))
             {
                 var cnt = 0;
                 foreach(var x in data.RetainerData)
@@ -45,7 +45,7 @@ public static unsafe class RetainerConfig
                 }
                 Notify.Info($"Changed {cnt} retainers");
             }
-            if(ImGui.Selectable("To all other retainers without entrust plan of this character"))
+            if(ImGui.Selectable(TcLoc.L("To all other retainers without entrust plan of this character")))
             {
                 foreach(var x in data.RetainerData)
                 {
@@ -58,7 +58,7 @@ public static unsafe class RetainerConfig
                     Notify.Info($"Changed {cnt} retainers");
                 }
             }
-            if(ImGui.Selectable("To all other retainers of ALL characters"))
+            if(ImGui.Selectable(TcLoc.L("To all other retainers of ALL characters")))
             {
                 var cnt = 0;
                 foreach(var offlineData in C.OfflineData)
@@ -71,7 +71,7 @@ public static unsafe class RetainerConfig
                 }
                 Notify.Info($"Changed {cnt} retainers");
             }
-            if(ImGui.Selectable("To all other retainers without entrust plan of ALL characters"))
+            if(ImGui.Selectable(TcLoc.L("To all other retainers without entrust plan of ALL characters")))
             {
                 var cnt = 0;
                 foreach(var offlineData in C.OfflineData)
@@ -92,13 +92,13 @@ public static unsafe class RetainerConfig
         }
 
         ImGui.Separator();
-        ImGui.Checkbox($"Withdraw/Deposit Gil", ref adata.WithdrawGil);
+        ImGui.Checkbox(TcLoc.L($"Withdraw/Deposit Gil"), ref adata.WithdrawGil);
         if(adata.WithdrawGil)
         {
-            if(ImGui.RadioButton("Withdraw", !adata.Deposit)) adata.Deposit = false;
-            if(ImGui.RadioButton("Deposit", adata.Deposit)) adata.Deposit = true;
+            if(ImGui.RadioButton(TcLoc.L("Withdraw"), !adata.Deposit)) adata.Deposit = false;
+            if(ImGui.RadioButton(TcLoc.L("Deposit"), adata.Deposit)) adata.Deposit = true;
             ImGuiEx.SetNextItemWidthScaled(200f);
-            ImGui.InputInt($"Amount, %", ref adata.WithdrawGilPercent.ValidateRange(1, 100), 1, 10);
+            ImGui.InputInt(TcLoc.L($"Amount, %"), ref adata.WithdrawGilPercent.ValidateRange(1, 100), 1, 10);
         }
         if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Copy, "Copy gil settings to..."))
         {
@@ -106,7 +106,7 @@ public static unsafe class RetainerConfig
         }
         if(ImGui.BeginPopup("CopyGilSettingsTo"))
         {
-            if(ImGui.Selectable("To all other retainers of this character"))
+            if(ImGui.Selectable(TcLoc.L("To all other retainers of this character")))
             {
                 var cnt = 0;
                 foreach(var x in data.RetainerData)
@@ -118,7 +118,7 @@ public static unsafe class RetainerConfig
                 }
                 Notify.Info($"Changed {cnt} retainers");
             }
-            if(ImGui.Selectable("To all other retainers of ALL characters"))
+            if(ImGui.Selectable(TcLoc.L("To all other retainers of ALL characters")))
             {
                 var cnt = 0;
                 foreach(var offlineData in C.OfflineData)
@@ -140,11 +140,11 @@ public static unsafe class RetainerConfig
         Svc.PluginInterface.GetIpcProvider<ulong, string, object>(ApiConsts.OnRetainerSettingsDraw).SendMessage(data.CID, ret.Name);
         if(C.Verbose)
         {
-            if(ImGui.Button("Fake ready"))
+            if(ImGui.Button(TcLoc.L("Fake ready")))
             {
                 ret.VentureEndsAt = 1;
             }
-            if(ImGui.Button("Fake unready"))
+            if(ImGui.Button(TcLoc.L("Fake unready")))
             {
                 ret.VentureEndsAt = P.Time + 60 * 60;
             }

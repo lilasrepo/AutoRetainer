@@ -53,7 +53,7 @@ internal class VentureBrowser : Window
             {
                 foreach(var r in x.RetainerData)
                 {
-                    if(ImGui.Selectable($"{Censor.Character(x.Name, x.World)} - {Censor.Retainer(r.Name)} - Lv{r.Level} {ExcelJobHelper.GetJobNameById(r.Job)}"))
+                    if(ImGui.Selectable(TcLoc.L($"{Censor.Character(x.Name, x.World)} - {Censor.Retainer(r.Name)} - Lv{r.Level} {ExcelJobHelper.GetJobNameById(r.Job)}")))
                     {
                         SelectedRetainer = r;
                         SelectedCharacter = x;
@@ -77,7 +77,7 @@ internal class VentureBrowser : Window
             }
             ImGuiEx.InputWithRightButtonsArea("VBrowser", delegate
             {
-                ImGui.InputTextWithHint("##search", "Filter...", ref search, 100);
+                ImGui.InputTextWithHint("##search", TcLoc.T("Filter..."), ref search, 100);
             }, delegate
             {
                 ImGuiEx.TextV($"{Lang.CharLevel}:");
@@ -92,7 +92,7 @@ internal class VentureBrowser : Window
             });
             if(adata.Gathering == -1 || adata.Perception == -1 || adata.Ilvl == -1 || SelectedRetainer.Level == 0)
             {
-                ImGuiEx.TextWrapped($"Data is absent for this retainer. Access retainer bell and select that retainer to populate data.");
+                ImGuiEx.TextWrapped(TcLoc.T($"Data is absent for this retainer. Access retainer bell and select that retainer to populate data."));
             }
             else
             {
@@ -125,14 +125,14 @@ internal class VentureBrowser : Window
                 {
                     ImGui.TableSetupScrollFreeze(0, 1);
                     ImGui.TableSetupColumn(Lang.CharLevel);
-                    ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthStretch);
+                    ImGui.TableSetupColumn(TcLoc.L("Name"), ImGuiTableColumnFlags.WidthStretch);
                     ImGui.TableSetupColumn(Data.FirstOrDefault()?.IsDol == true ? Lang.CharPlant : Lang.CharItemLevel);
                     ImGui.TableSetupColumn("☆☆☆☆");
                     ImGui.TableSetupColumn("★☆☆☆");
                     ImGui.TableSetupColumn("★★☆☆");
                     ImGui.TableSetupColumn("★★★☆");
                     ImGui.TableSetupColumn("★★★★");
-                    ImGui.TableSetupColumn("Unlocked");
+                    ImGui.TableSetupColumn(TcLoc.L("Unlocked"));
                     ImGui.TableHeadersRow();
 
                     foreach(var x in Data.Where(x => x.VentureName.Contains(search, StringComparison.OrdinalIgnoreCase) && x.VentureLevel >= minLevel && x.VentureLevel <= maxLevel))
@@ -143,12 +143,12 @@ internal class VentureBrowser : Window
                         ImGuiEx.TextCentered(SelectedRetainer.Level >= x.VentureLevel ? ImGuiColors.ParsedGreen : ImGuiColors.DalamudRed, $"{x.VentureLevel}");
                         ImGui.TableNextColumn();
                         ImGuiEx.Text($"{x.VentureName}");
-                        if(ImGui.SmallButton($"To planner##{x.ID}"))
+                        if(ImGui.SmallButton(TcLoc.L($"To planner##{x.ID}")))
                         {
                             adata.VenturePlan.List.Add(new(x.ID));
                         }
                         ImGui.SameLine();
-                        if(ImGui.SmallButton($"Check price##{x.ID}"))
+                        if(ImGui.SmallButton(TcLoc.L($"Check price##{x.ID}")))
                         {
                             Svc.Commands.ProcessCommand($"/pmb {x.ItemID}");
                         }
@@ -183,10 +183,10 @@ internal class VentureBrowser : Window
 
                         if(x.IsDol)
                         {
-                            ImGuiEx.Text(x.Gathered ? ImGuiColors.ParsedGreen : ImGuiColors.DalamudRed, x.Gathered ? "Yes" : "No");
+                            ImGuiEx.Text(x.Gathered ? ImGuiColors.ParsedGreen : ImGuiColors.DalamudRed, x.Gathered ? TcLoc.T("Yes") : TcLoc.T("No"));
                             if(!x.Gathered && GatherBuddyPresent)
                             {
-                                if(ImGui.SmallButton($"Gather##{x.ID}"))
+                                if(ImGui.SmallButton(TcLoc.L($"Gather##{x.ID}")))
                                 {
                                     Svc.Commands.ProcessCommand($"/gather {x.VentureName}");
                                 }
@@ -194,7 +194,7 @@ internal class VentureBrowser : Window
                         }
                         else
                         {
-                            ImGuiEx.Text($"Always");
+                            ImGuiEx.Text(TcLoc.T($"Always"));
                         }
                     }
 

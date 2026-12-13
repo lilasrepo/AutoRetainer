@@ -38,7 +38,7 @@ internal unsafe class LoginOverlay : Window
             ImGuiEx.LineCentered(() =>
             {
                 ImGui.SetNextItemWidth(100f);
-                ImGui.InputTextWithHint("##search", "Search...", ref Search, 50);
+                ImGui.InputTextWithHint("##search", TcLoc.T("Search..."), ref Search, 50);
                 if(userServiceAccounts.Count() > 2)
                 {
                     ImGui.SameLine();
@@ -72,7 +72,7 @@ internal unsafe class LoginOverlay : Window
             //ImGui.PopFont();
             ImGuiEx.LineCentered("LoginCenter", delegate
         {
-            if(ImGui.Checkbox("Multi Mode", ref MultiMode.Enabled))
+            if(ImGui.Checkbox(TcLoc.L("Multi Mode"), ref MultiMode.Enabled))
             {
                 MultiMode.OnMultiModeEnabled();
             }

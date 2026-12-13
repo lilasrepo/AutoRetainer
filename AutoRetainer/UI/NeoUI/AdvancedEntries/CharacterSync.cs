@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace AutoRetainer.UI.NeoUI.AdvancedEntries;
 public unsafe sealed class CharacterSync : NeoUIEntry
 {
-    public override string Path => "Advanced/Character Synchronization";
+    public override string Path => TcLoc.T("Advanced/Character Synchronization");
 
     private List<string> ToDelete = [];
 
@@ -26,7 +26,7 @@ public unsafe sealed class CharacterSync : NeoUIEntry
                         ImGui.TableNextColumn();
                         ImGuiEx.Text($"{ocd.NameWithWorld}");
                         ImGui.TableNextColumn();
-                        if(ImGui.SmallButton("Exclude from list"))
+                        if(ImGui.SmallButton(TcLoc.L("Exclude from list")))
                         {
                             new TickScheduler(() => ToDelete.Remove(item));
                         }
@@ -42,7 +42,7 @@ public unsafe sealed class CharacterSync : NeoUIEntry
             {
                 C.OfflineData.RemoveAll(x => ToDelete.Contains(x.NameWithWorld));
             }
-            ImGuiEx.Tooltip("Hold CTRL and click");
+            ImGuiEx.Tooltip(TcLoc.T("Hold CTRL and click"));
             if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Ban, "Cancel"))
             {
                 ToDelete.Clear();
@@ -50,11 +50,11 @@ public unsafe sealed class CharacterSync : NeoUIEntry
             return;
         }
 
-        ImGuiEx.TextWrapped($"Prune deleted characters in a single click.");
+        ImGuiEx.TextWrapped(TcLoc.T($"Prune deleted characters in a single click."));
         var jbInstalled = Svc.PluginInterface.InstalledPlugins.Any(x => x.InternalName == "JustBackup" && x.IsLoaded);
         if(!jbInstalled)
         {
-            ImGuiEx.TextWrapped(EColor.RedBright, "To continue, you need to install JustBackup plugin.");
+            ImGuiEx.TextWrapped(EColor.RedBright, TcLoc.T("To continue, you need to install JustBackup plugin."));
             if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.WindowMaximize, "Open Plugin Installer"))
             {
                 Svc.PluginInterface.OpenPluginInstallerTo(PluginInstallerOpenKind.AllPlugins, "JustBackup");
@@ -69,8 +69,8 @@ public unsafe sealed class CharacterSync : NeoUIEntry
         {
             ShellStart("https://eu.finalfantasyxiv.com/lodestone/account/select_character/");
         }
-        ImGuiEx.TextWrapped($"3. Make sure you are logged with the correct account and copy entire page's content by pressing CTRL+A then CTRL+C");
-        ImGuiEx.TextWrapped($"4. Once finished, click the following button:");
+        ImGuiEx.TextWrapped(TcLoc.T($"3. Make sure you are logged with the correct account and copy entire page's content by pressing CTRL+A then CTRL+C"));
+        ImGuiEx.TextWrapped(TcLoc.T($"4. Once finished, click the following button:"));
         if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Paste, "Prepare Character Cleanup"))
         {
             Parse();

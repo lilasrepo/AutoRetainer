@@ -3,7 +3,7 @@
 namespace AutoRetainer.UI.NeoUI.MultiModeEntries;
 public class CharaOrder : NeoUIEntry
 {
-    public override string Path => "Multi Mode/Functions, Exclusions, Order";
+    public override string Path => TcLoc.T("Multi Mode/Functions, Exclusions, Order");
 
     private static string Search = "";
     private static ImGuiEx.RealtimeDragDrop<OfflineCharacterData> DragDrop = new("CharaOrder", x => x.Identity);
@@ -14,20 +14,20 @@ public class CharaOrder : NeoUIEntry
     {
         C.OfflineData.RemoveAll(x => C.Blacklist.Any(z => z.CID == x.CID));
         var b = new NuiBuilder()
-        .Section("Character Order")
-        .Widget("Here you can sort your characters. This will affect order in which they will be processed by Multi Mode as well as how they will appear in plugin interface and login overlay.", (x) =>
+        .Section(TcLoc.T("Character Order"))
+        .Widget(TcLoc.T("Here you can sort your characters. This will affect order in which they will be processed by Multi Mode as well as how they will appear in plugin interface and login overlay."), (x) =>
         {
-            ImGuiEx.TextWrapped($"Here you can sort your characters. This will affect order in which they will be processed by Multi Mode as well as how they will appear in plugin interface and login overlay.");
+            ImGuiEx.TextWrapped(TcLoc.T($"Here you can sort your characters. This will affect order in which they will be processed by Multi Mode as well as how they will appear in plugin interface and login overlay."));
             ImGui.SetNextItemWidth(150f);
-            ImGui.InputText($"Search", ref Search, 50);
+            ImGui.InputText(TcLoc.L($"Search"), ref Search, 50);
             DragDrop.Begin();
             if(ImGui.BeginTable("CharaOrderTable", 5, ImGuiTableFlags.Borders | ImGuiTableFlags.NoSavedSettings | ImGuiTableFlags.RowBg | ImGuiTableFlags.SizingFixedFit))
             {
                 ImGui.TableSetupColumn("##ctrl");
-                ImGui.TableSetupColumn("Character", ImGuiTableColumnFlags.WidthStretch);
-                ImGui.TableSetupColumn("Functions");
-                ImGui.TableSetupColumn("Exclusions");
-                ImGui.TableSetupColumn("Deletion");
+                ImGui.TableSetupColumn(TcLoc.L("Character"), ImGuiTableColumnFlags.WidthStretch);
+                ImGui.TableSetupColumn(TcLoc.L("Functions"));
+                ImGui.TableSetupColumn(TcLoc.L("Exclusions"));
+                ImGui.TableSetupColumn(TcLoc.L("Deletion"));
                 ImGui.TableHeadersRow();
 
                 for(var index = 0; index < C.OfflineData.Count; index++)
@@ -45,26 +45,26 @@ public class CharaOrder : NeoUIEntry
                     ImGui.TableNextColumn();
 
                     ImGuiEx.ButtonCheckbox(FontAwesomeIcon.GasPump, ref chr.AutoFuelPurchase, color: ImGuiColors.TankBlue);
-                    ImGuiEx.Tooltip("Allow this character to purchase fuel from workshop");
+                    ImGuiEx.Tooltip(TcLoc.T("Allow this character to purchase fuel from workshop"));
                     ImGuiEx.DragDropRepopulate("EnFuel", chr.AutoFuelPurchase, ref chr.AutoFuelPurchase);
 
                     ImGui.SameLine();
 
                     ImGuiEx.ButtonCheckbox(FontAwesomeIcon.BuildingFlag, ref chr.NoFcBuffUse, color: !C.FullAutoGCDeliveryUseBuffFCAction ? ImGuiColors.DalamudRed : ImGuiColors.TankBlue, inverted: true);
-                    ImGuiEx.Tooltip("Allow this character to use FC buffs");
+                    ImGuiEx.Tooltip(TcLoc.T("Allow this character to use FC buffs"));
                     if(!C.FullAutoGCDeliveryUseBuffFCAction) ImGuiEx.Tooltip(EColor.RedBright, $"You are required to enable this function globally as well in order for it to work.");
                     ImGuiEx.DragDropRepopulate("EnFcBuf", chr.NoFcBuffUse, ref chr.NoFcBuffUse);
                     ImGui.SameLine();
 
                     ImGuiEx.ButtonCheckbox(FontAwesomeIcon.Tape, ref chr.DisallowedFromBuffPurchase, color: !C.FullAutoGCDeliveryBuyBuffFCAction ? ImGuiColors.DalamudRed : ImGuiColors.TankBlue, inverted: true);
-                    ImGuiEx.Tooltip("Allow this character to buy FC buffs");
+                    ImGuiEx.Tooltip(TcLoc.T("Allow this character to buy FC buffs"));
                     if(!C.FullAutoGCDeliveryBuyBuffFCAction) ImGuiEx.Tooltip(EColor.RedBright, $"You are required to enable this function globally as well in order for it to work.");
                     ImGuiEx.DragDropRepopulate("EnFcBuf2", chr.DisallowedFromBuffPurchase, ref chr.DisallowedFromBuffPurchase);
 
                     ImGui.SameLine();
 
                     ImGuiEx.ButtonCheckbox(FontAwesomeIcon.Ticket, ref chr.NoItemBuffUse, color: !C.FullAutoGCDeliveryUseBuffItem ? ImGuiColors.DalamudRed : ImGuiColors.TankBlue, inverted: true);
-                    ImGuiEx.Tooltip("Allow this character to use priority seal allowance");
+                    ImGuiEx.Tooltip(TcLoc.T("Allow this character to use priority seal allowance"));
                     if(!C.FullAutoGCDeliveryUseBuffItem) ImGuiEx.Tooltip(EColor.RedBright, $"You are required to enable this function globally as well in order for it to work.");
                     ImGuiEx.DragDropRepopulate("EnGiBuf", chr.NoItemBuffUse, ref chr.NoItemBuffUse);
 
@@ -74,7 +74,7 @@ public class CharaOrder : NeoUIEntry
                         chr.Enabled = false;
                         C.SelectedRetainers.Remove(chr.CID);
                     }
-                    ImGuiEx.Tooltip("Enable retainers");
+                    ImGuiEx.Tooltip(TcLoc.T("Enable retainers"));
                     ImGuiEx.DragDropRepopulate("EnRet", chr.ExcludeRetainer, ref chr.ExcludeRetainer);
                     ImGui.SameLine();
                     if(ImGuiEx.ButtonCheckbox(FontAwesomeIcon.Ship, ref chr.ExcludeWorkshop, inverted: true))
@@ -83,7 +83,7 @@ public class CharaOrder : NeoUIEntry
                         chr.EnabledSubs.Clear();
                         chr.EnabledAirships.Clear();
                     }
-                    ImGuiEx.Tooltip("Enable deployables");
+                    ImGuiEx.Tooltip(TcLoc.T("Enable deployables"));
                     ImGuiEx.DragDropRepopulate("EnDep", chr.ExcludeWorkshop, x =>
                     {
                         chr.ExcludeWorkshop = x;
@@ -95,11 +95,11 @@ public class CharaOrder : NeoUIEntry
                     });
                     ImGui.SameLine();
                     ImGuiEx.ButtonCheckbox(FontAwesomeIcon.DoorOpen, ref chr.ExcludeOverlay, inverted: true);
-                    ImGuiEx.Tooltip("Display on login overlay");
+                    ImGuiEx.Tooltip(TcLoc.T("Display on login overlay"));
                     ImGuiEx.DragDropRepopulate("EnLog", chr.ExcludeOverlay, ref chr.ExcludeOverlay);
                     ImGui.SameLine();
                     ImGuiEx.ButtonCheckbox(FontAwesomeIcon.Coins, ref chr.NoGilTrack, inverted: true);
-                    ImGuiEx.Tooltip("Count gil on this character towards total");
+                    ImGuiEx.Tooltip(TcLoc.T("Count gil on this character towards total"));
                     ImGuiEx.DragDropRepopulate("EnGil", chr.NoGilTrack, ref chr.NoGilTrack);
 
                     ImGui.TableNextColumn();
@@ -107,19 +107,19 @@ public class CharaOrder : NeoUIEntry
                     {
                         chr.ClearFCData();
                     }
-                    ImGuiEx.Tooltip("Reset FC data and deployable data for this character. It will regenerate once you log in and access workshop panel.");
+                    ImGuiEx.Tooltip(TcLoc.T("Reset FC data and deployable data for this character. It will regenerate once you log in and access workshop panel."));
                     ImGui.SameLine();
                     if(ImGuiEx.IconButton(FontAwesomeIcon.Trash, enabled: ImGuiEx.Ctrl))
                     {
                         new TickScheduler(() => C.OfflineData.Remove(chr));
                     }
-                    ImGuiEx.Tooltip($"Hold CTRL and click to delete stored character data. It will be recreated once you relog back.");
+                    ImGuiEx.Tooltip(TcLoc.T($"Hold CTRL and click to delete stored character data. It will be recreated once you relog back."));
                     ImGui.SameLine();
                     if(ImGuiEx.IconButton("\uf057", enabled: ImGuiEx.Ctrl))
                     {
                         C.Blacklist.Add((chr.CID, chr.Name));
                     }
-                    ImGuiEx.Tooltip($"Hold CTRL and click to delete stored character data and prevent it from being ever created again, effectively excluding it from being processed by AutoRetainer entirely in any ways.");
+                    ImGuiEx.Tooltip(TcLoc.T($"Hold CTRL and click to delete stored character data and prevent it from being ever created again, effectively excluding it from being processed by AutoRetainer entirely in any ways."));
 
                     ImGui.PopID();
                 }
@@ -132,7 +132,7 @@ public class CharaOrder : NeoUIEntry
 
         if(C.Blacklist.Count != 0)
         {
-            b = b.Section("Excluded Characters")
+            b = b.Section(TcLoc.T("Excluded Characters"))
                 .Widget(() =>
                 {
                     for(var i = 0; i < C.Blacklist.Count; i++)
@@ -140,7 +140,7 @@ public class CharaOrder : NeoUIEntry
                         var d = C.Blacklist[i];
                         ImGuiEx.TextV($"{d.Name} ({d.CID:X16})");
                         ImGui.SameLine();
-                        if(ImGui.Button($"Delete##bl{i}"))
+                        if(ImGui.Button(TcLoc.L($"Delete##bl{i}")))
                         {
                             C.Blacklist.RemoveAt(i);
                             C.SelectedRetainers.Remove(d.CID);

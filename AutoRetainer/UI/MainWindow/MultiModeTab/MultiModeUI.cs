@@ -56,7 +56,7 @@ internal static unsafe class MultiModeUI
                 data.Enabled = !data.Enabled;
             }
             if(colen) ImGui.PopStyleColor();
-            ImGuiEx.Tooltip($"Enable multi mode for this character");
+            ImGuiEx.Tooltip(TcLoc.T($"Enable multi mode for this character"));
             ImGuiEx.DragDropRepopulate("EnMulti", data.Enabled, ref data.Enabled);
             ImGui.SameLine(0, 3);
 
@@ -67,7 +67,7 @@ internal static unsafe class MultiModeUI
                     MultiMode.Relog(data, out _, RelogReason.ConfigGUI);
                 }
             }
-            if(ImGuiEx.HoveredAndClicked("Left click - relog to this character\nRight click - open quick travel window", ImGuiMouseButton.Right))
+            if(ImGuiEx.HoveredAndClicked(TcLoc.T("Left click - relog to this character\nRight click - open quick travel window"), ImGuiMouseButton.Right))
             {
                 if(C.MultiDisableOnRelog)
                 {
@@ -85,7 +85,7 @@ internal static unsafe class MultiModeUI
             {
                 Copy($"{data.Name}@{data.World}");
             }
-            ImGuiEx.Tooltip($"Configure Character");
+            ImGuiEx.Tooltip(TcLoc.T($"Configure Character"));
             ImGui.SameLine(0, 3);
 
             if(ImGui.BeginPopup($"popup{data.CID}"))
@@ -172,26 +172,26 @@ internal static unsafe class MultiModeUI
         StatusTextWidth = 0f;
         UIUtils.DrawOverlayTexts(overlayTexts, ref StatusTextWidth);
 
-        if(C.Verbose && ImGui.CollapsingHeader("Debug"))
+        if(C.Verbose && ImGui.CollapsingHeader(TcLoc.L("Debug")))
         {
-            ImGuiEx.Text($"GetCurrentTargetCharacter: {MultiMode.GetCurrentTargetCharacter()}");
+            ImGuiEx.Text(TcLoc.T($"GetCurrentTargetCharacter: {MultiMode.GetCurrentTargetCharacter()}"));
             //ImGuiEx.Text($"Yes Already: {YesAlready.IsEnabled()}");
-            ImGuiEx.Text($"IsCurrentCharacterDone: {MultiMode.IsCurrentCharacterDone()}");
-            ImGuiEx.Text($"NextInteraction: {Math.Max(0, MultiMode.NextInteractionAt - Environment.TickCount64)}");
-            ImGuiEx.Text($"EnsureCharacterValidity: {MultiMode.EnsureCharacterValidity(true)}");
-            ImGuiEx.Text($"IsInteractionAllowed: {MultiMode.IsInteractionAllowed()}");
-            ImGuiEx.Text($"GetPreferredCharacter: {MultiMode.GetPreferredCharacter()}");
-            ImGuiEx.Text($"IsAllRetainersHaveMoreThan15Mins: {MultiMode.IsAllRetainersHaveMoreThan15Mins()}");
-            ImGuiEx.Text($"Target ?? Preferred: {MultiMode.GetCurrentTargetCharacter() ?? MultiMode.GetPreferredCharacter()}");
+            ImGuiEx.Text(TcLoc.T($"IsCurrentCharacterDone: {MultiMode.IsCurrentCharacterDone()}"));
+            ImGuiEx.Text(TcLoc.T($"NextInteraction: {Math.Max(0, MultiMode.NextInteractionAt - Environment.TickCount64)}"));
+            ImGuiEx.Text(TcLoc.T($"EnsureCharacterValidity: {MultiMode.EnsureCharacterValidity(true)}"));
+            ImGuiEx.Text(TcLoc.T($"IsInteractionAllowed: {MultiMode.IsInteractionAllowed()}"));
+            ImGuiEx.Text(TcLoc.T($"GetPreferredCharacter: {MultiMode.GetPreferredCharacter()}"));
+            ImGuiEx.Text(TcLoc.T($"IsAllRetainersHaveMoreThan15Mins: {MultiMode.IsAllRetainersHaveMoreThan15Mins()}"));
+            ImGuiEx.Text(TcLoc.T($"Target ?? Preferred: {MultiMode.GetCurrentTargetCharacter() ?? MultiMode.GetPreferredCharacter()}"));
             //ImGuiEx.Text($"GetAutoAfkOpt: {MultiMode.GetAutoAfkOpt()}");
             //ImGuiEx.Text($"AutoAfkValue: {ConfigModule.Instance()->GetIntValue(145)}");
-            ImGuiEx.Text($"LastLongin: {MultiMode.LastLogin:X16}");
-            ImGuiEx.Text($"AnyRetainersAvailable: {MultiMode.AnyRetainersAvailable()}");
-            ImGuiEx.Text($"IsAnySelectedRetainerFinishesWithin, 60: {MultiMode.IsAnySelectedRetainerFinishesWithin(60)}");
-            ImGuiEx.Text($"IsAnySelectedRetainerFinishesWithin, 5*60: {MultiMode.IsAnySelectedRetainerFinishesWithin(5 * 60)}");
+            ImGuiEx.Text(TcLoc.T($"LastLongin: {MultiMode.LastLogin:X16}"));
+            ImGuiEx.Text(TcLoc.T($"AnyRetainersAvailable: {MultiMode.AnyRetainersAvailable()}"));
+            ImGuiEx.Text(TcLoc.T($"IsAnySelectedRetainerFinishesWithin, 60: {MultiMode.IsAnySelectedRetainerFinishesWithin(60)}"));
+            ImGuiEx.Text(TcLoc.T($"IsAnySelectedRetainerFinishesWithin, 5*60: {MultiMode.IsAnySelectedRetainerFinishesWithin(5 * 60)}"));
             foreach(var data in C.OfflineData)
             {
-                ImGuiEx.Text($"Chatacter {data}\n  GetNeededVentureAmount: {data.GetNeededVentureAmount()}");
+                ImGuiEx.Text(TcLoc.T($"Chatacter {data}\n  GetNeededVentureAmount: {data.GetNeededVentureAmount()}"));
             }
         }
     }

@@ -8,16 +8,16 @@ using Lumina.Excel.Sheets;
 namespace AutoRetainer.UI.NeoUI.InventoryManagementEntries;
 public class EntrustManager : InventoryManagementBase
 {
-    public override string Name { get; } = "Entrust Manager";
+    public override string Name { get; } = TcLoc.T("Entrust Manager");
     private Guid SelectedGuid = Guid.Empty;
     private string Filter = "";
     private InventoryManagementCommon InventoryManagementCommon = new();
 
     public override void Draw()
     {
-        ImGuiEx.TextWrapped("Use advanced entrust manager to entrust specific items to specific retainers. In this window you can configure specific plans; then, you can assign entrust plans to your retainers in retainer configuration window.");
-        ImGui.Checkbox("Enable", ref C.EnableEntrustManager);
-        ImGui.Checkbox("Output entrusted items into chat", ref C.EnableEntrustChat);
+        ImGuiEx.TextWrapped(TcLoc.T("Use advanced entrust manager to entrust specific items to specific retainers. In this window you can configure specific plans; then, you can assign entrust plans to your retainers in retainer configuration window."));
+        ImGui.Checkbox(TcLoc.L("Enable"), ref C.EnableEntrustManager);
+        ImGui.Checkbox(TcLoc.L("Output entrusted items into chat"), ref C.EnableEntrustChat);
         var selectedPlan = C.EntrustPlans.FirstOrDefault(x => x.Guid == SelectedGuid);
 
         ImGuiEx.InputWithRightButtonsArea(() =>
@@ -50,7 +50,7 @@ public class EntrustManager : InventoryManagementBase
             {
                 C.EntrustPlans.Remove(selectedPlan);
             }
-            ImGuiEx.Tooltip("Hold CTRL and click");
+            ImGuiEx.Tooltip(TcLoc.T("Hold CTRL and click"));
             ImGui.SameLine();
             if(ImGuiEx.IconButton(FontAwesomeIcon.Copy, enabled: selectedPlan != null))
             {
@@ -78,29 +78,29 @@ public class EntrustManager : InventoryManagementBase
         if(selectedPlan != null)
         {
             ImGuiEx.SetNextItemFullWidth();
-            ImGui.InputTextWithHint($"##name", "Plan name", ref selectedPlan.Name, 100);
-            ImGui.Checkbox("Entrust Duplicates", ref selectedPlan.Duplicates);
-            ImGuiEx.HelpMarker("Mimics vanilla entrust duplicates option: entrusts any items that already present in retainer's inventory up until your retainer fills up it's stack of items. Does not affects crystals. Items and categories that are explicitly added into the list below will be excluded from being processed by this option.");
+            ImGui.InputTextWithHint($"##name", TcLoc.T("Plan name"), ref selectedPlan.Name, 100);
+            ImGui.Checkbox(TcLoc.L("Entrust Duplicates"), ref selectedPlan.Duplicates);
+            ImGuiEx.HelpMarker(TcLoc.T("Mimics vanilla entrust duplicates option: entrusts any items that already present in retainer's inventory up until your retainer fills up it's stack of items. Does not affects crystals. Items and categories that are explicitly added into the list below will be excluded from being processed by this option."));
             ImGui.Indent();
-            ImGui.Checkbox("Allow going over stack", ref selectedPlan.DuplicatesMultiStack);
-            ImGuiEx.HelpMarker("Allows entrust duplicates to create new stacks of items that already exist in the selected retainer.");
+            ImGui.Checkbox(TcLoc.L("Allow going over stack"), ref selectedPlan.DuplicatesMultiStack);
+            ImGuiEx.HelpMarker(TcLoc.T("Allows entrust duplicates to create new stacks of items that already exist in the selected retainer."));
             ImGui.Unindent();
-            ImGui.Checkbox("Allow entrusting from Armory Chest", ref selectedPlan.AllowEntrustFromArmory);
-            ImGui.Checkbox("Manual execution only", ref selectedPlan.ManualPlan);
-            ImGuiEx.HelpMarker("Mark this plan for manual execution only. This plan will only be processed upon manual \"Entrust Items\" button click and never automatically.");
-            ImGui.Checkbox("Exclude items present in protection list", ref selectedPlan.ExcludeProtected);
-            ImGuiEx.Checkbox("Make this plan forced", ref selectedPlan.Forced, !selectedPlan.ManualPlan);
+            ImGui.Checkbox(TcLoc.L("Allow entrusting from Armory Chest"), ref selectedPlan.AllowEntrustFromArmory);
+            ImGui.Checkbox(TcLoc.L("Manual execution only"), ref selectedPlan.ManualPlan);
+            ImGuiEx.HelpMarker(TcLoc.T("Mark this plan for manual execution only. This plan will only be processed upon manual \"Entrust Items\" button click and never automatically."));
+            ImGui.Checkbox(TcLoc.L("Exclude items present in protection list"), ref selectedPlan.ExcludeProtected);
+            ImGuiEx.Checkbox(TcLoc.L("Make this plan forced"), ref selectedPlan.Forced, !selectedPlan.ManualPlan);
             if(selectedPlan.ManualPlan) selectedPlan.Forced = false;
-            ImGuiEx.HelpMarker("Any forced plan will automatically run on ALL retainers after main plan (if exists). Manual plans can not be made forced.");
+            ImGuiEx.HelpMarker(TcLoc.T("Any forced plan will automatically run on ALL retainers after main plan (if exists). Manual plans can not be made forced."));
             ImGui.Separator();
             ImGuiEx.TreeNodeCollapsingHeader($"Entrust categories ({selectedPlan.EntrustCategories.Count} selected)###ecats", () =>
             {
-                ImGuiEx.TextWrapped($"Here you can select item categories that will be entrusted as a whole. Individual items that are selected below will be excluded from these rules.");
+                ImGuiEx.TextWrapped(TcLoc.T($"Here you can select item categories that will be entrusted as a whole. Individual items that are selected below will be excluded from these rules."));
                 if(ImGui.BeginTable("EntrustTable", 3, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.NoSavedSettings | ImGuiTableFlags.BordersInner))
                 {
                     ImGui.TableSetupColumn("##1");
-                    ImGui.TableSetupColumn("Item name", ImGuiTableColumnFlags.WidthStretch);
-                    ImGui.TableSetupColumn("Amount to keep");
+                    ImGui.TableSetupColumn(TcLoc.L("Item name"), ImGuiTableColumnFlags.WidthStretch);
+                    ImGui.TableSetupColumn(TcLoc.L("Amount to keep"));
                     ImGui.TableHeadersRow();
                     foreach(var x in Svc.Data.GetExcelSheet<ItemUICategory>())
                     {
@@ -148,14 +148,14 @@ public class EntrustManager : InventoryManagementBase
                     {
                         selectedPlan.EntrustItemsAmountToKeep[x] = amount;
                     }
-                    ImGuiEx.Tooltip("Amount to keep in your inventory");
+                    ImGuiEx.Tooltip(TcLoc.T("Amount to keep in your inventory"));
                 });
             });
             ImGuiEx.TreeNodeCollapsingHeader($"Fast addition/removal", () =>
             {
-                ImGuiEx.TextWrapped(GradientColor.Get(EColor.RedBright, EColor.YellowBright), $"While this text is visible, hover over items while holding:");
-                ImGuiEx.Text(!ImGui.GetIO().KeyShift ? ImGuiColors.DalamudGrey : ImGuiColors.DalamudRed, $"Shift - add to entrust plan");
-                ImGuiEx.Text(!ImGui.GetIO().KeyAlt ? ImGuiColors.DalamudGrey : ImGuiColors.DalamudRed, $"Alt - delete from entrust plan");
+                ImGuiEx.TextWrapped(GradientColor.Get(EColor.RedBright, EColor.YellowBright), TcLoc.T($"While this text is visible, hover over items while holding:"));
+                ImGuiEx.Text(!ImGui.GetIO().KeyShift ? ImGuiColors.DalamudGrey : ImGuiColors.DalamudRed, TcLoc.T($"Shift - add to entrust plan"));
+                ImGuiEx.Text(!ImGui.GetIO().KeyAlt ? ImGuiColors.DalamudGrey : ImGuiColors.DalamudRed, TcLoc.T($"Alt - delete from entrust plan"));
                 if(Svc.GameGui.HoveredItem > 0)
                 {
                     var id = (uint)(Svc.GameGui.HoveredItem % 1000000);
@@ -180,7 +180,7 @@ public class EntrustManager : InventoryManagementBase
 
             ImGuiEx.TreeNodeCollapsingHeader($"Blacklist individual items ({selectedPlan.ExcludeItems.Count} selected)###eitems", () =>
             {
-                ImGuiEx.TextWrapped("These items will be excluded from entrusting, even if they are found among selected categories, items or duplicates.");
+                ImGuiEx.TextWrapped(TcLoc.T("These items will be excluded from entrusting, even if they are found among selected categories, items or duplicates."));
                 InventoryManagementCommon.DrawListNew(
                     itemId => selectedPlan.ExcludeItems.Add(itemId),
                     itemId => selectedPlan.ExcludeItems.Remove(itemId),

@@ -21,7 +21,7 @@ internal unsafe class AutoGCHandinOverlay : Window
     {
         if(Allowed)
         {
-            ImGui.Checkbox("Enable Automatic Expert Delivery", ref AutoGCHandin.Operation);
+            ImGui.Checkbox(TcLoc.L("Enable Automatic Expert Delivery"), ref AutoGCHandin.Operation);
         }
         if(C.OfflineData.TryGetFirst(x => x.CID == Svc.ClientState.LocalContentId, out var d) && !AutoGCHandin.Operation)
         {
@@ -47,17 +47,17 @@ internal unsafe class AutoGCHandinOverlay : Window
         if(!Svc.ClientState.LocalPlayer.StatusList.Any(x => x.StatusId == 1078) && InventoryManager.Instance()->GetInventoryItemCount(14946) > 0)
         {
             ImGui.SameLine();
-            ImGuiEx.Text(GradientColor.Get(ImGuiColors.DalamudRed, ImGuiColors.DalamudYellow), $"You can use Priority Seal Allowance");
+            ImGuiEx.Text(GradientColor.Get(ImGuiColors.DalamudRed, ImGuiColors.DalamudYellow), TcLoc.T($"You can use Priority Seal Allowance"));
         }
         if(!Player.IsInHomeWorld)
         {
             ImGui.SameLine();
-            ImGuiEx.Text(GradientColor.Get(ImGuiColors.DalamudRed, ImGuiColors.DalamudYellow), $"Foreign world. No FC points will be granted.");
+            ImGuiEx.Text(GradientColor.Get(ImGuiColors.DalamudRed, ImGuiColors.DalamudYellow), TcLoc.T($"Foreign world. No FC points will be granted."));
         }
         if(AutoGCHandin.Operation && Remaining != 0)
         {
             ImGui.SameLine();
-            ImGuiEx.Text(ImGuiColors.DalamudViolet, $"{Remaining} items left");
+            ImGuiEx.Text(ImGuiColors.DalamudViolet, TcLoc.T($"{Remaining} items left"));
         }
         height = ImGui.GetWindowSize().Y;
     }
