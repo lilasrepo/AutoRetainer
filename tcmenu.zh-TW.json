@@ -1,0 +1,16 @@
+{
+  "project": "AutoRetainer",
+  "hook": {
+    "file": "AutoRetainer/AutoRetainer.cs",
+    "after": "public AutoRetainer(IDalamudPluginInterface pi)\n    {",
+    "expr": "pi"
+  },
+  "Punchline": {
+    "en": "Collect and assign ventures to your retainers from the comfort of your bed.",
+    "zh": "躺在床上就能派遣僱員探險並收取成果。"
+  },
+  "Description": {
+    "en": "Collect and assign ventures to your retainers from the comfort of your bed.",
+    "zh": "躺在床上就能派遣僱員探險並收取成果。"
+  }
+}

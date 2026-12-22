@@ -87,7 +87,7 @@ public unsafe class AutoRetainer : IDalamudPlugin
     internal static OfflineCharacterData Data => Utils.GetCurrentCharacterData();
 
     public AutoRetainer(IDalamudPluginInterface pi)
-    {
+    { TcMenu.Init(pi);
         //PluginLoader.CheckAndLoad(pi, "https://love.puni.sh/plugins/AutoRetainer/blacklist.txt", delegate
         {
             IPCBase.DefaultWrapper = SafeWrapper.AnyException;
