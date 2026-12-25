@@ -1,54 +1,56 @@
-# AutoRetainer（繁中移植版 · TC13） / Traditional-Chinese Port
+# AutoRetainer（繁中服移植版）
 
-> 躺在床上就能收取並指派雇員探險。<br>
-> Collect and assign retainer ventures from the comfort of your bed.
+自動收取僱員的探險成果並重新派遣，也可以在多個角色之間自動輪流處理。
 
-**繁體中文**：這是 **[AutoRetainer](https://github.com/PunishXIV/AutoRetainer)** 的繁體中文客戶端移植版，對應 **FFXIV 7.20 / yanmucorp Dalamud API13（.NET 9）**。本專案僅做相容性移植，**非官方、非原作維護**；所有原始功能與設計著作權歸原作者 **NightmareXIV、kawaii**。
+這是 [PunishXIV/AutoRetainer](https://github.com/PunishXIV/AutoRetainer) 的非官方移植版，供繁體中文版 FFXIV 使用。所有插件的安裝方式和說明請看[插件總覽](https://github.com/lilasrepo/DalamudPlugins#readme)。
 
-**English**: A Traditional-Chinese-client port of **[AutoRetainer](https://github.com/PunishXIV/AutoRetainer)** targeting **FFXIV 7.20 / yanmucorp Dalamud API13 (.NET 9)**. Compatibility port only — **unofficial and not maintained by the original author**. All original work © **NightmareXIV, kawaii**.
+## 功能
+
+- 自動收取與重派僱員探險
+- 多角色模式：自動切換角色輪流處理
+- 部隊潛水艇與飛空艇管理
+- 自動整理與出售物品
+
+## 安裝
+
+1. 在遊戲內輸入 `/xlsettings`，切到「實驗性功能」分頁。
+2. 在「自訂插件存放庫」貼上下面的網址，按 **+**，再儲存。
+
+   ```
+   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
+   ```
+
+3. 輸入 `/xlplugins`，搜尋 **AutoRetainer** 並安裝。
+
+## 使用方式
+
+輸入 `/ays` 開啟視窗並啟用，再到傳喚鈴旁使用。
+
+| 指令 | 說明 |
+|---|---|
+| `/ays` | 開啟視窗（也可以用 `/autoretainer`） |
+| `/ays e` | 啟用 |
+| `/ays d` | 停用 |
+| `/ays multi` | 切換多角色模式 |
+| `/ays relog <角色名稱@伺服器>` | 切換到指定角色 |
+| `/ays b` | 開啟探險瀏覽器 |
+| `/ays shutdown <小時>` | 設定多久後關閉遊戲 |
+
+## 繁中版差異
+
+- 自動把裝備存入收藏櫃的功能無法使用。
+
+## 問題回報
+
+請到 [DalamudPlugins 的 Issues](https://github.com/lilasrepo/DalamudPlugins/issues) 回報，**不要回報給原作者**。
+
+## 原作者與授權
+
+- 原作者：NightmareXIV、kawaii
+- 原始 repo：[PunishXIV/AutoRetainer](https://github.com/PunishXIV/AutoRetainer)
+- 授權依原始 repo 為準，著作權屬於原作者。
+- 使用第三方插件可能違反遊戲規範，請自行評估並承擔風險。
 
 ---
 
-## 這是什麼 / About
-
-自動收取雇員探險成果並重新指派任務，支援多角色循環處理，讓你不必逐一手動操作雇員。
-
-Automatically collects venture rewards and re-assigns retainer ventures, with multi-character cycling so you never have to micromanage retainers again.
-
-## 安裝 / Installation
-
-**繁體中文**
-1. 使用 **XIVTCLauncher** 啟動繁體中文客戶端。
-2. 遊戲內輸入 `/xlsettings` → 切到 **Experimental** 分頁 → **Custom Plugin Repositories（自訂插件庫）**。
-3. 貼上下列網址並按 **+** 儲存：
-   ```
-   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
-   ```
-4. 輸入 `/xlplugins`，搜尋 **AutoRetainer (TC13)** → 安裝 → 啟用。
-
-**English**
-1. Launch the Traditional-Chinese client with **XIVTCLauncher**.
-2. In-game, type `/xlsettings` → **Experimental** tab → **Custom Plugin Repositories**.
-3. Add this URL and save with **+**:
-   ```
-   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
-   ```
-4. Type `/xlplugins`, search **AutoRetainer (TC13)** → Install → Enable.
-
-## 對應版本 / Compatibility
-
-| 項目 / Item | 版本 / Version |
-|---|---|
-| 遊戲 / Game | FFXIV 7.20（繁中客戶端 / TC client） |
-| Dalamud | yanmucorp API13（.NET 9） |
-| 移植自上游 / Ported from upstream | v4.6.1.2 |
-
-## 原作與授權 / Credits & License
-
-本專案 fork 自 **[PunishXIV/AutoRetainer](https://github.com/PunishXIV/AutoRetainer)**，授權沿用上游；所有原始功能著作權歸 **NightmareXIV、kawaii**。<br>
-Forked from **[PunishXIV/AutoRetainer](https://github.com/PunishXIV/AutoRetainer)**. License follows upstream; all original work © **NightmareXIV, kawaii**.
-
-## 免責聲明 / Disclaimer
-
-第三方插件，使用風險自負。**移植相關問題請回報到本 repo 的 Issues，請勿打擾上游原作者。**<br>
-Third-party plugin — use at your own risk. **For port-specific issues please open an Issue here; do not contact the upstream author.**
+**English**: Unofficial port of [PunishXIV/AutoRetainer](https://github.com/PunishXIV/AutoRetainer) for the Traditional Chinese FFXIV client. All original work belongs to its authors. Please report problems with this port [here](https://github.com/lilasrepo/DalamudPlugins/issues), not to the original authors.
