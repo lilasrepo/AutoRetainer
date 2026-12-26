@@ -376,7 +376,7 @@ public static unsafe class Utils
             ImGuiEx.TextWrapped(EColor.RedBright, $"Lifestream plugin is not installed or not enabled. You have to install and enable it in order for {function} to work. Click here if you would like to open an instruction on how to do so.");
             if(ImGuiEx.HoveredAndClicked())
             {
-                ShellStart("https://github.com/NightmareXIV/Lifestream/?tab=readme-ov-file#installation");
+                ShellStart("https://github.com/lilasrepo/DalamudPlugins");
             }
         }
     }
@@ -407,7 +407,7 @@ public static unsafe class Utils
             });
             notification.Click += delegate
             {
-                ShellStart("https://github.com/NightmareXIV/Lifestream/?tab=readme-ov-file#installation");
+                ShellStart("https://github.com/lilasrepo/DalamudPlugins");
                 Ref<IActiveNotification>.Get("Notification")?.DismissNow();
             };
         }
